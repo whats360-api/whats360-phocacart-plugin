@@ -4,6 +4,7 @@ Order alerts for Phoca Cart stores on Joomla. When an order is created, or moves
 
 - Current version: **1.0.0**, package `pkg_whats360_pc_alerts-1.0.0-46dd2fd6.zip`, 163,045 bytes, SHA-256 `9e6f446d2b3668616227e2831ae24a63ee3406a08bccf47b6e6d491a2e2d3875`
 - Licence: GNU General Public License v2 or later
+- Requirements: **Joomla 6** (built and tested on Joomla 6.2.2) with **Phoca Cart 6.1.9**. Joomla 5 is not supported: the plugin has not been tested on a Joomla 5 site, and the update feed offers 1.0.0 to Joomla 6 only.
 - Author: Whats360, https://whats360.live
 
 ## About
