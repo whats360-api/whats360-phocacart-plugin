@@ -11,6 +11,6 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/whats360-api/whats360-phocacart-plugin/releases/download/v1.0.0/pkg_whats360_pc_alerts-1.0.0-46dd2fd6.zip</downloadurl>
 		</downloads>
-		<targetplatform name="joomla" version="[56]\.[0-9]+" />
+		<targetplatform name="joomla" version="[6]\.[0-9]+" />
 	</update>
 </updates>
