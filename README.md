@@ -25,7 +25,7 @@ Support: https://whats360.live/user/tickets
 
 The feed announces 1.0.0 and its download address is the release asset above, so a site that installs 1.0.0 updates itself from here.
 
-**Not submitted to the Joomla Extensions Directory yet.** There is no JED listing for this package: the release above is the only place it is published.
+**Joomla Extensions Directory listing 18368** - pending screening. Until it is approved, the release above is the only place the package is published.
 
 ## What the package installs
 
