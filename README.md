@@ -40,6 +40,8 @@ These are screenshots of the shipped plugin on a Joomla 6.2.2 site with Phoca Ca
 | Update feed (Joomla reads this itself) | https://whats360-api.github.io/whats360-phocacart-plugin/updates.xml |
 | What changed | [CHANGELOG.md](CHANGELOG.md) |
 | Arabic user guide, 23 pages | [docs/Whats360-Order-Alerts-for-PhocaCart-1.0.0-ar.pdf](docs/Whats360-Order-Alerts-for-PhocaCart-1.0.0-ar.pdf) |
+| Arabic user guide, editable text | [docs/ar/GUIDE.md](docs/ar/GUIDE.md) |
+| JED listing text, English and العربية | [docs/LISTING.md](docs/LISTING.md) |
 
 The feed announces 1.0.0 and its download address is the release asset above, so a site that installs 1.0.0 updates itself from here.
 
