@@ -12,7 +12,7 @@ Order alerts for Phoca Cart stores on Joomla. When an order is created, or moves
 Product page: https://affiegy.com/whats360-plugins/joomla-phoca/
 Website: https://whats360.live
 Email: info@whats360.live
-WhatsApp: +201234567890
+WhatsApp: +201030741766
 Support: https://whats360.live/user/tickets
 
 ## Screenshots
@@ -179,4 +179,9 @@ GNU General Public License, version 2 or later. The full text is in [LICENSE](LI
 - Account and dashboard: https://whats360.live/user/
 - Open a ticket: https://whats360.live/user/tickets
 - Email: info@whats360.live
-- WhatsApp: 201234567890
+- WhatsApp: 201030741766
+
+## Contact / التواصل
+
+- Whats360 business WhatsApp: **+201030741766**
+- WhatsApp link: **https://wa.me/201030741766**
