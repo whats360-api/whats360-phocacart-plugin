@@ -45,7 +45,7 @@ These are screenshots of the shipped plugin on a Joomla 6.2.2 site with Phoca Ca
 
 The feed announces 1.0.0 and its download address is the release asset above, so a site that installs 1.0.0 updates itself from here.
 
-**Joomla Extensions Directory listing 18368** - pending screening. Until it is approved, the release above is the only place the package is published.
+**Joomla Extensions Directory listing 18368** - published: https://extensions.joomla.org/extension/extension-specific/phoca-cart-extensions/whats360-order-alerts-for-phoca-cart/ . The listing carries version 1.0.0 and shows last updated 12 December 2026, read from the JED account on 13 December 2026.
 
 ## Install
 

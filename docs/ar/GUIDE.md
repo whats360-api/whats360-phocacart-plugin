@@ -164,7 +164,7 @@
 
 - الإصدار **1.0.0**، والحزمة `pkg_whats360_pc_alerts-1.0.0-46dd2fd6.zip`، وحجمها 163,045 بايت.
 - خادم التحديث الذي تعلنه الحزمة: https://whats360-api.github.io/whats360-phocacart-plugin/updates.xml، ويعلن 1.0.0 بـ `targetplatform` `[6]\.[0-9]+`.
-- صفحة JED رقم 18368 قيد الفحص. وحتى تُقبل، الإصدار على GitHub هو المكان الوحيد المنشور فيه الحزمة.
+- صفحة JED رقم 18368 منشورة: https://extensions.joomla.org/extension/extension-specific/phoca-cart-extensions/whats360-order-alerts-for-phoca-cart/ ، والإصدار المعروض عليها 1.0.0، وآخر تحديث 12 ديسمبر 2026 (من حساب JED بتاريخ 13 ديسمبر 2026).
 - المعروف في 1.0.0: فوكا كارت تحفظ هاتف المشتري في الحقل `phone_1` وهو موقوف افتراضيًا، ويجب تشغيله وإضافة `{customer_phone}` إلى Recipients قبل أن يتوفر رقم العميل لرسالة.
 
 ## ١٢. الدعم والرخصة

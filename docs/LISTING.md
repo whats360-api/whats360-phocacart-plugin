@@ -68,7 +68,7 @@ Requirements: Joomla 6 (tested on 6.2.2), Phoca Cart 6.1.9, PHP 8.1 or later, an
 | PHP | 8.1 or later |
 | Store | Phoca Cart 6.1.9 |
 | Licence | GNU GPL v2 or later |
-| JED listing | 18368 — pending screening |
+| JED listing | 18368 — published, version 1.0.0, last updated 12 December 2026 |
 | Support | https://whats360.live/user/tickets |
 
 ---
@@ -132,5 +132,5 @@ Requirements: Joomla 6 (tested on 6.2.2), Phoca Cart 6.1.9, PHP 8.1 or later, an
 | PHP | 8.1 أو أحدث |
 | المتجر | فوكا كارت 6.1.9 |
 | الرخصة | GNU GPL الإصدار 2 أو أحدث |
-| صفحة JED | 18368 — قيد الفحص |
+| صفحة JED | 18368 — منشورة، الإصدار 1.0.0، آخر تحديث 12 ديسمبر 2026 |
 | الدعم | https://whats360.live/user/tickets |
