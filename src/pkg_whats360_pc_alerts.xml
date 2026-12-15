@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+	<name>Whats360 Order Alerts for Phoca Cart</name>
+	<packagename>whats360_pc_alerts</packagename>
+	<author>Whats360</author>
+	<creationDate>2026-12-10</creationDate>
+	<copyright>(C) 2026 Whats360</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>info@whats360.live</authorEmail>
+	<authorUrl>https://whats360.live</authorUrl>
+	<version>1.0.0</version>
+	<description>Sends a chat message to the shop owner when Phoca Cart creates an order or changes its status, through the Whats360 messaging service, and shows every attempt on a log screen. An optional AI button writes the message text with Google Gemini from the order situation, a tone and a language, using your own API key; it only fills the message field and never sends anything.</description>
+	<scriptfile>script.php</scriptfile>
+	<files folder="packages">
+		<file type="plugin" id="whats360pcc" group="system">plg_system_whats360pcc-1.0.0.zip</file>
+		<file type="plugin" id="whats360pcb" group="system">plg_system_whats360pcb-1.0.0.zip</file>
+		<file type="component" id="com_whats360pc">com_whats360pc-1.0.0.zip</file>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB.pkg_whats360_pc_alerts.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" priority="1" name="Whats360 Order Alerts for Phoca Cart">https://whats360-api.github.io/whats360-phocacart-plugin/updates.xml</server>
+	</updateservers>
+</extension>

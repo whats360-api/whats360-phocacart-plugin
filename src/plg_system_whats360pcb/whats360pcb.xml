@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>Whats360 Order Alerts for Phoca Cart - bridge</name>
+	<author>Whats360</author>
+	<creationDate>2026-12-10</creationDate>
+	<copyright>(C) 2026 Whats360</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>info@whats360.live</authorEmail>
+	<authorUrl>https://whats360.live</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_WHATS360PCB_XML_DESCRIPTION</description>
+	<namespace path="src">Whats360\Plugin\System\Whats360Pcb</namespace>
+	<files>
+		<filename plugin="whats360pcb">whats360pcb.php</filename>
+		<folder>services</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.plg_system_whats360pcb.sys.ini</language>
+	</languages>
+</extension>

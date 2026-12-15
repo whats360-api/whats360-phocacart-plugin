@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>Whats360 Order Alerts for Phoca Cart</name>
+	<element>com_whats360pc</element>
+	<author>Whats360</author>
+	<creationDate>2026-12-10</creationDate>
+	<copyright>(C) 2026 Whats360</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>info@whats360.live</authorEmail>
+	<authorUrl>https://whats360.live</authorUrl>
+	<version>1.0.0</version>
+	<description>COM_WHATS360PC_XML_DESCRIPTION</description>
+	<namespace path="src">Whats360Pc\Component\Whats360Pc</namespace>
+
+	<administration>
+		<files folder="admin">
+			<filename>whats360pc.php</filename>
+			<folder>services</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+			<folder>language</folder>
+		</files>
+		<languages folder="admin/language">
+			<language tag="en-GB">en-GB/en-GB.com_whats360pc.ini</language>
+			<language tag="en-GB">en-GB/en-GB.com_whats360pc.sys.ini</language>
+		</languages>
+		<menu img="class:generic">Whats360 Order Alerts for Phoca Cart</menu>
+	</administration>
+</extension>

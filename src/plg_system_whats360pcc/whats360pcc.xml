@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>Whats360 Order Alerts for Phoca Cart - system</name>
+	<author>Whats360</author>
+	<creationDate>2026-12-10</creationDate>
+	<copyright>(C) 2026 Whats360</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>support@whats360.live</authorEmail>
+	<authorUrl>https://whats360.live</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_WHATS360PCC_XML_DESCRIPTION</description>
+	<namespace path="src">Whats360\Plugin\System\Whats360Pcc</namespace>
+	<scriptfile>script.php</scriptfile>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<files>
+		<filename plugin="whats360pcc">whats360pcc.php</filename>
+		<folder>services</folder>
+		<folder>src</folder>
+		<folder>fields</folder>
+		<folder>sql</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.plg_system_whats360pcc.ini</language>
+		<language tag="en-GB">en-GB/en-GB.plg_system_whats360pcc.sys.ini</language>
+		<language tag="ar-EG">ar-EG/ar-EG.plg_system_whats360pcc.ini</language>
+		<language tag="ar-EG">ar-EG/ar-EG.plg_system_whats360pcc.sys.ini</language>
+		<language tag="ar-AA">ar-AA/ar-AA.plg_system_whats360pcc.ini</language>
+		<language tag="ar-AA">ar-AA/ar-AA.plg_system_whats360pcc.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="base_url"
+					type="url"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_BASE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_BASE_DESC"
+					default="https://whats360.live/api/v1"
+					size="60"
+					filter="url"
+				/>
+				<field
+					name="mode"
+					type="list"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_MODE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_MODE_DESC"
+					default="api"
+					filter="word"
+				>
+					<option value="api">PLG_SYSTEM_WHATS360PCC_FIELD_MODE_API</option>
+					<option value="hookurl">PLG_SYSTEM_WHATS360PCC_FIELD_MODE_HOOKURL</option>
+				</field>
+				<field
+					name="hook_url"
+					type="url"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKURL_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKURL_DESC"
+					size="60"
+					filter="url"
+				/>
+				<field
+					name="hook_secret"
+					type="secret"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKSECRET_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKSECRET_DESC"
+					size="40"
+					filter="string"
+				/>
+				<field
+					name="token"
+					type="secret"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_TOKEN_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_TOKEN_DESC"
+					size="40"
+					filter="string"
+				/>
+				<field
+					name="device"
+					type="text"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_DEVICE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_DEVICE_DESC"
+					size="40"
+					filter="string"
+				/>
+				<field
+					name="device_button"
+					type="devicebutton"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_DEVICE_BTN"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_DEVICEBTN_DESC"
+				/>
+				<field
+					name="hook_steps"
+					type="hooksteps"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKSTEPS_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_HOOKSTEPS_DESC"
+				/>
+				<field
+					name="recipients"
+					type="textarea"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_RECIPIENTS_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_RECIPIENTS_DESC"
+					rows="3"
+					cols="40"
+					filter="string"
+				/>
+				<field
+					name="last_attempt"
+					type="lastattempt"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_LAST_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_LAST_DESC"
+				/>
+				<field
+					name="enable_created"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_CREATED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_CREATED_DESC"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="enable_confirmed"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_CONFIRMED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_CONFIRMED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="enable_shipped"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_SHIPPED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_SHIPPED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="enable_delivered"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_DELIVERED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_DELIVERED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="enable_cancelled"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_CANCELLED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_CANCELLED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="enable_refunded"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_REFUNDED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_REFUNDED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="template"
+					type="textarea"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATE_DESC"
+					rows="6"
+					cols="60"
+					default="Hi {customer_name}, thank you for your order {order_number} at {site_name}. Total: {order_total} {order_currency}."
+					filter="string"
+				/>
+				<field
+					name="ai_button"
+					type="aibutton"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_AI_BUTTON_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_AI_BUTTON_DESC"
+				/>
+			</fieldset>
+			<fieldset name="templates" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_TEMPLATES">
+				<field
+					name="template_languages"
+					type="text"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATES_LANGS_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATES_LANGS_DESC"
+					default=""
+					filter="string"
+				/>
+				<field
+					name="templates"
+					type="templates"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATES_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_TEMPLATES_DESC"
+					filter="raw"
+				/>
+			</fieldset>
+			<fieldset name="settingsfile" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_SETTINGSFILE">
+				<field
+					name="settingsfile"
+					type="settingsfile"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_SETTINGSFILE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_SETTINGSFILE_DESC"
+					filter="raw"
+				/>
+			</fieldset>
+			<fieldset name="campaigns" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_CAMPAIGNS">
+				<field
+					name="campaigns"
+					type="campaigns"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_CAMPAIGNS_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_CAMPAIGNS_DESC"
+					filter="raw"
+				/>
+			</fieldset>
+			<fieldset name="ai" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_AI">
+				<field
+					name="ai_enabled"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_ENABLED_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_ENABLED_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="ai_key"
+					type="aikey"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_KEY_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_KEY_DESC"
+					filter="string"
+				/>
+				<field
+					name="ai_model"
+					type="list"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_MODEL_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_MODEL_DESC"
+					default="gemini-3.5-flash-lite"
+					filter="string"
+				>
+					<option value="gemini-2.5-flash">gemini-2.5-flash</option>
+					<option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+					<option value="gemini-2.5-pro">gemini-2.5-pro</option>
+					<option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+					<option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+					<option value="gemini-3.1-flash-lite-preview">gemini-3.1-flash-lite-preview</option>
+					<option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+					<option value="gemini-3.1-pro-preview-customtools">gemini-3.1-pro-preview-customtools</option>
+					<option value="gemini-3.5-flash">gemini-3.5-flash</option>
+					<option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+					<option value="gemini-3.6-flash">gemini-3.6-flash</option>
+					<option value="gemini-3.7-flash">gemini-3.7-flash</option>
+					<option value="gemini-3.8-flash">gemini-3.8-flash</option>
+					<option value="gemini-4-carbon">gemini-4-carbon</option>
+					<option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+					<option value="gemini-4-neon">gemini-4-neon</option>
+					<option value="gemini-flash-latest">gemini-flash-latest</option>
+					<option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+					<option value="gemini-pro-latest">gemini-pro-latest</option>
+				</field>
+				<field
+					name="ai_language"
+					type="list"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_LANGUAGE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_LANGUAGE_DESC"
+					default="English"
+					filter="string"
+				>
+					<option value="English">English</option>
+					<option value="Arabic">Arabic</option>
+					<option value="French">French</option>
+					<option value="Spanish">Spanish</option>
+					<option value="German">German</option>
+					<option value="Italian">Italian</option>
+					<option value="Portuguese">Portuguese</option>
+					<option value="Turkish">Turkish</option>
+					<option value="Dutch">Dutch</option>
+					<option value="Russian">Russian</option>
+					<option value="Hindi">Hindi</option>
+					<option value="Indonesian">Indonesian</option>
+					<option value="Urdu">Urdu</option>
+					<option value="Chinese (Simplified)">Chinese (Simplified)</option>
+				</field>
+				<field
+					name="ai_tone"
+					type="list"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_TONE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_TONE_DESC"
+					default="friendly"
+					filter="cmd"
+				>
+					<option value="friendly">PLG_SYSTEM_WHATS360PCC_TONE_FRIENDLY</option>
+					<option value="formal">PLG_SYSTEM_WHATS360PCC_TONE_FORMAL</option>
+					<option value="casual">PLG_SYSTEM_WHATS360PCC_TONE_CASUAL</option>
+					<option value="apologetic">PLG_SYSTEM_WHATS360PCC_TONE_APOLOGETIC</option>
+					<option value="enthusiastic">PLG_SYSTEM_WHATS360PCC_TONE_ENTHUSIASTIC</option>
+				</field>
+				<field
+					name="ai_max_length"
+					type="number"
+					label="PLG_SYSTEM_WHATS360PCC_FIELD_AI_MAX_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_FIELD_AI_MAX_DESC"
+					default="320"
+					min="40"
+					max="2000"
+					step="10"
+					filter="int"
+				/>
+			</fieldset>
+			<fieldset name="terms" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_TERMS">
+				<field
+					name="terms"
+					type="terms"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_TERMS_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_TERMS_DESC"
+				/>
+			</fieldset>
+			<fieldset name="guide" label="PLG_SYSTEM_WHATS360PCC_FIELDSET_GUIDE">
+				<field
+					name="guide"
+					type="guide"
+					addfieldpath="/plugins/system/whats360pcc/fields"
+					label="PLG_SYSTEM_WHATS360PCC_GUIDE_LABEL"
+					description="PLG_SYSTEM_WHATS360PCC_GUIDE_DESC"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

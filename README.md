@@ -41,11 +41,27 @@ These are screenshots of the shipped plugin on a Joomla 6.2.2 site with Phoca Ca
 | What changed | [CHANGELOG.md](CHANGELOG.md) |
 | Arabic user guide, 23 pages | [docs/Whats360-Order-Alerts-for-PhocaCart-1.0.0-ar.pdf](docs/Whats360-Order-Alerts-for-PhocaCart-1.0.0-ar.pdf) |
 | Arabic user guide, editable text | [docs/ar/GUIDE.md](docs/ar/GUIDE.md) |
+| English user guide, editable text | [docs/en/GUIDE.md](docs/en/GUIDE.md) |
 | JED listing text, English and العربية | [docs/LISTING.md](docs/LISTING.md) |
 
 The feed announces 1.0.0 and its download address is the release asset above, so a site that installs 1.0.0 updates itself from here.
 
 **Joomla Extensions Directory listing 18368** - published: https://extensions.joomla.org/extension/extension-specific/phoca-cart-extensions/whats360-order-alerts-for-phoca-cart/ . The listing carries version 1.0.0 and shows last updated 12 December 2026, read from the JED account on 13 December 2026.
+
+## Source code
+
+The plugin source lives in this repository under [`src/`](src/), not only inside the release ZIP:
+
+| Path | What it is |
+|---|---|
+| `src/pkg_whats360_pc_alerts.xml` | The package manifest: version, the three extensions, the language file and the update server |
+| `src/script.php` | The package install, update and uninstall script |
+| `src/language/` | The package language file |
+| `src/plg_system_whats360pcc/` | The system plugin: settings screen, send path, AI button, log table |
+| `src/plg_system_whats360pcb/` | The Phoca Cart bridge |
+| `src/com_whats360pc/` | The Message log component |
+
+These files are the contents of the published package, unpacked one level so they can be read and diffed. Every file matches the 1.0.0 release byte for byte: 56 files compared by SHA-256, no differences. The package itself is the release asset `pkg_whats360_pc_alerts-1.0.0-46dd2fd6.zip`, 163,045 bytes, SHA-256 `9e6f446d2b3668616227e2831ae24a63ee3406a08bccf47b6e6d491a2e2d3875`.
 
 ## Install
 
